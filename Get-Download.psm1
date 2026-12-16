@@ -190,8 +190,14 @@ function Get-Download {
 
         $form = New-Object System.Windows.Forms.Form
         $form.Text = "Get-Download"
+
+        
+        # Window width in pixels (the whole window, including the title bar)
         $form.Width = 400
-        $form.Height = 500
+
+        # Window height in pixels (the whole window, including the title bar)
+        $form.Height = 640
+
         $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 
         $menuStrip = New-Object System.Windows.Forms.MenuStrip
@@ -328,12 +334,19 @@ function Get-Download {
         $script:logBox.ReadOnly = $true
         $script:logBox.ScrollBars = [System.Windows.Forms.ScrollBars]::Vertical
         $script:logBox.Font = New-Object System.Drawing.Font("Consolas", 8)
+
+        # Log box corner: 10 from left, 200 from top
         $script:logBox.Location = New-Object System.Drawing.Point(10, 200)
-        $script:logBox.Size = New-Object System.Drawing.Size(365, 220)
+
+        # Log box size. First number = width, second number = height.
+        $script:logBox.Size = New-Object System.Drawing.Size(365, 340)
         $form.Controls.Add($script:logBox)
 
         $script:statusLabel = New-Object System.Windows.Forms.Label
-        $script:statusLabel.Location = New-Object System.Drawing.Point(10, 425)
+
+        # Status line. Keep it below the log box (logBox.Location right number + logBox.Size right number = statusLabel.Location right number).
+        $script:statusLabel.Location = New-Object System.Drawing.Point(10, 550)
+
         $script:statusLabel.Size = New-Object System.Drawing.Size(365, 24)
         $script:statusLabel.Font = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Bold)
         $script:statusLabel.Text = "Ready"
