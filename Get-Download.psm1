@@ -10,13 +10,15 @@ $ModulePath = $PSScriptRoot
 $GitHubRawUrl = "https://raw.githubusercontent.com/Goodwintek/Get-Download/main"
 $script:InstanceId = [guid]::NewGuid().ToString("N")
 
-# Layout settings: change these to resize the window
-$LogWidth   = 365                          # log box width (px)
-$LogHeight  = 340                          # log box height (px)
-$LogTop     = 200                          # gap from top of window to log box (px)
-$FormWidth  = $LogWidth + 35               # window width
-$FormHeight = $LogTop + $LogHeight + 100   # window height
-$StatusTop  = $LogTop + $LogHeight + 10    # status line, 10 px below log box
+# Window size: change these two numbers
+$WinWidth  = 600                  # window width (px)
+$WinHeight = 640                  # window height (px)
+
+# Calculated from the two numbers above
+$LogTop    = 200                  # top of log box (fixed)
+$LogWidth  = $WinWidth - 35       # log box width
+$StatusTop = $WinHeight - 90      # status line position
+$LogHeight = $StatusTop - 10 - $LogTop   # log box height
 
 function Write-Log {
     param([string]$Text)
@@ -201,10 +203,10 @@ function Get-Download {
 
         
         # Window width in pixels (the whole window, including the title bar)
-        $form.Width = $FormWidth
+        $form.Width = $WinWidth
 
         # Window height in pixels (the whole window, including the title bar)
-        $form.Height = $FormHeight
+        $form.Height = $WinHeight
 
         $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 
@@ -227,7 +229,7 @@ function Get-Download {
 
         $script:urlTextBox = New-Object System.Windows.Forms.TextBox
         $script:urlTextBox.Location = New-Object System.Drawing.Point(100, 32)
-        $script:urlTextBox.Width = 245
+        $script:urlTextBox.Width = $WinWidth - 155
         $script:urlTextBox.Add_KeyDown({
             if ($_.Control -and $_.KeyCode -eq [System.Windows.Forms.Keys]::A) {
                 $script:urlTextBox.SelectAll()
@@ -240,7 +242,7 @@ function Get-Download {
         $form.Controls.Add($script:urlTextBox)
 
         $clearUrlButton = New-Object System.Windows.Forms.Button
-        $clearUrlButton.Location = New-Object System.Drawing.Point(350, 30)
+        $clearUrlButton.Location = New-Object System.Drawing.Point(($WinWidth - 50), 30)
         $clearUrlButton.Width = 30
         $clearUrlButton.Height = 22
         $clearUrlButton.Text = "X"
@@ -264,14 +266,14 @@ function Get-Download {
 
         $script:outputTextBox = New-Object System.Windows.Forms.TextBox
         $script:outputTextBox.Location = New-Object System.Drawing.Point(100, 97)
-        $script:outputTextBox.Width = 200
+        $script:outputTextBox.Width = $WinWidth - 200
         if ($DefaultOutputPath) {
             $script:outputTextBox.Text = $DefaultOutputPath
         }
         $form.Controls.Add($script:outputTextBox)
 
         $browseButton = New-Object System.Windows.Forms.Button
-        $browseButton.Location = New-Object System.Drawing.Point(305, 95)
+        $browseButton.Location = New-Object System.Drawing.Point(($WinWidth - 95), 95)
         $browseButton.Text = "Browse"
         $browseButton.Add_Click({
             $folderBrowserDialog = New-Object System.Windows.Forms.FolderBrowserDialog
@@ -293,11 +295,11 @@ function Get-Download {
 
         $script:fileTextBox = New-Object System.Windows.Forms.TextBox
         $script:fileTextBox.Location = New-Object System.Drawing.Point(100, 127)
-        $script:fileTextBox.Width = 245
+        $script:fileTextBox.Width = $WinWidth - 155
         $form.Controls.Add($script:fileTextBox)
 
         $script:downloadButton = New-Object System.Windows.Forms.Button
-        $script:downloadButton.Location = New-Object System.Drawing.Point(150, 165)
+        $script:downloadButton.Location = New-Object System.Drawing.Point([int]($WinWidth / 2 - 50), 165)
         $script:downloadButton.Text = "Download"
         $script:downloadButton.Add_Click({
             $script:runUrl = $script:urlTextBox.Text
