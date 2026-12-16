@@ -10,6 +10,14 @@ $ModulePath = $PSScriptRoot
 $GitHubRawUrl = "https://raw.githubusercontent.com/Goodwintek/Get-Download/main"
 $script:InstanceId = [guid]::NewGuid().ToString("N")
 
+# Layout settings: change these to resize the window
+$LogWidth   = 365                          # log box width (px)
+$LogHeight  = 340                          # log box height (px)
+$LogTop     = 200                          # gap from top of window to log box (px)
+$FormWidth  = $LogWidth + 35               # window width
+$FormHeight = $LogTop + $LogHeight + 100   # window height
+$StatusTop  = $LogTop + $LogHeight + 10    # status line, 10 px below log box
+
 function Write-Log {
     param([string]$Text)
     if ($script:logBox) {
@@ -193,10 +201,10 @@ function Get-Download {
 
         
         # Window width in pixels (the whole window, including the title bar)
-        $form.Width = 400
+        $form.Width = $FormWidth
 
         # Window height in pixels (the whole window, including the title bar)
-        $form.Height = 640
+        $form.Height = $FormHeight
 
         $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 
@@ -336,18 +344,18 @@ function Get-Download {
         $script:logBox.Font = New-Object System.Drawing.Font("Consolas", 8)
 
         # Log box corner: 10 from left, 200 from top
-        $script:logBox.Location = New-Object System.Drawing.Point(10, 200)
+        $script:logBox.Location = New-Object System.Drawing.Point(10, $LogTop)
 
         # Log box size. First number = width, second number = height.
-        $script:logBox.Size = New-Object System.Drawing.Size(365, 340)
+        $script:logBox.Size = New-Object System.Drawing.Size($LogWidth, $LogHeight)
         $form.Controls.Add($script:logBox)
 
         $script:statusLabel = New-Object System.Windows.Forms.Label
 
         # Status line. Keep it below the log box (logBox.Location right number + logBox.Size right number = statusLabel.Location right number).
-        $script:statusLabel.Location = New-Object System.Drawing.Point(10, 550)
+        $script:statusLabel.Location = New-Object System.Drawing.Point(10, $StatusTop)
 
-        $script:statusLabel.Size = New-Object System.Drawing.Size(365, 24)
+        $script:statusLabel.Size = New-Object System.Drawing.Size($LogWidth, 24)
         $script:statusLabel.Font = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Bold)
         $script:statusLabel.Text = "Ready"
         $form.Controls.Add($script:statusLabel)
